@@ -1,0 +1,39 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/01-proto",
+    "crates/02-macros",
+    "crates/03-sync",
+    "crates/04-store",
+    "crates/05-mem",
+    "crates/06-server",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+proxy-proto = { path = "crates/01-proto" }
+proxy-macros = { path = "crates/02-macros" }
+proxy-sync = { path = "crates/03-sync" }
+proxy-store = { path = "crates/04-store" }
+proxy-mem = { path = "crates/05-mem" }
+
+anyhow = "1"
+libc = "0.2"
+proc-macro2 = "1"
+quote = "1"
+serde = { version = "1", features = ["derive"] }
+syn = { version = "2", features = ["full"] }
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }

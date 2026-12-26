@@ -1,0 +1,12 @@
+[package]
+name = "proxy-store"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+proxy-proto.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

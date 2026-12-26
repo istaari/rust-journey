@@ -1,0 +1,10 @@
+[package]
+name = "proxy-proto"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+
+[lints]
+workspace = true

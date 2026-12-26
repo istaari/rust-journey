@@ -1,0 +1,19 @@
+[package]
+name = "proxy-server"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+proxy-macros.workspace = true
+proxy-mem.workspace = true
+proxy-proto.workspace = true
+proxy-store.workspace = true
+proxy-sync.workspace = true
+serde.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true
