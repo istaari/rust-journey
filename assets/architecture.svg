@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360" width="840" height="360" role="img" aria-label="Request flow across the six workspace crates">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="838" height="358" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <text x="24" y="34" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Request Flow Across Workspace Crates</text>
+  <text x="24" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#475569">06-server orchestrates five focused crates to handle HTTP/1.1 traffic from client to upstream.</text>
+
+  <!-- Top: Client -> 06-server -> Upstreams -->
+  <rect x="24" y="76" width="150" height="62" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="48" y="103" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700" fill="#1d4ed8">Client (curl)</text>
+  <text x="48" y="123" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#475569">HTTP/1.1 over TCP</text>
+
+  <line x1="174" y1="107" x2="226" y2="107" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="230" y="72" width="356" height="70" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="252" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" fill="#0f766e">06-server (proxy-server)</text>
+  <text x="252" y="122" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#0f172a">Async Tokio server, middleware pipeline, load balancer</text>
+
+  <line x1="586" y1="107" x2="638" y2="107" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+
+  <rect x="642" y="76" width="174" height="62" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="658" y="103" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">Upstream Backends</text>
+  <text x="658" y="123" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#475569">Round-robin + health checks</text>
+
+  <!-- Connector lines down to 5 crates -->
+  <line x1="408" y1="142" x2="408" y2="174" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="102" y1="174" x2="738" y2="174" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="102" y1="174" x2="102" y2="196" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="261" y1="174" x2="261" y2="196" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="420" y1="174" x2="420" y2="196" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="579" y1="174" x2="579" y2="196" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="738" y1="174" x2="738" y2="196" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- 5 Crate cards -->
+  <rect x="24" y="200" width="150" height="132" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="36" y="226" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#1d4ed8">01-proto</text>
+  <text x="36" y="244" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#475569">proxy-proto</text>
+  <text x="36" y="270" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#0f172a">Parse Request&lt;'a&gt;</text>
+  <text x="36" y="288" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#0f172a">&amp; encode Response</text>
+
+  <rect x="186" y="200" width="150" height="132" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.3"/>
+  <text x="198" y="226" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#6d28d9">02-macros</text>
+  <text x="198" y="244" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#475569">proxy-macros</text>
+  <text x="198" y="270" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#0f172a">#[route]</text>
+  <text x="198" y="288" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#0f172a">IntoResponse</text>
+  <text x="198" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#0f172a">path_pattern!</text>
+
+  <rect x="348" y="200" width="150" height="132" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>
+  <text x="360" y="226" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#b45309">03-sync</text>
+  <text x="360" y="244" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#475569">proxy-sync</text>
+  <text x="360" y="270" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#0f172a">TokenBucket limit</text>
+  <text x="360" y="288" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#0f172a">AtomicMetrics</text>
+  <text x="360" y="306" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#0f172a">SyncServer</text>
+
+  <rect x="510" y="200" width="150" height="132" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="522" y="226" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#0f766e">04-store</text>
+  <text x="522" y="244" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#475569">proxy-store</text>
+  <text x="522" y="270" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#0f172a">AccessLogWal</text>
+  <text x="522" y="288" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#0f172a">(CRC32) &amp; disk</text>
+  <text x="522" y="306" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#0f172a">ResponseCache</text>
+
+  <rect x="672" y="200" width="144" height="132" rx="10" fill="#ffffff" stroke="#e11d48" stroke-width="1.3"/>
+  <text x="684" y="226" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#be123c">05-mem</text>
+  <text x="684" y="244" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#475569">proxy-mem</text>
+  <text x="684" y="270" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#0f172a">MmapFile static</text>
+  <text x="684" y="288" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#0f172a">RingBuffer &amp;</text>
+  <text x="684" y="306" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#0f172a">ByteArena</text>
+</svg>

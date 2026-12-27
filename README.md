@@ -37,19 +37,7 @@ curl -i http://127.0.0.1:8080/api/items
 # HTTP/1.1 429 Too Many Requests
 ```
 
-```text
-Client (curl)
-   │  HTTP/1.1 over TCP
-   ▼
-06-server (proxy-server) ── async Tokio server, middleware pipeline, load balancer
-   ├──▶ 01-proto  (proxy-proto)   Parse Request<'a> & encode Response
-   ├──▶ 02-macros (proxy-macros)  #[route], #[derive(IntoResponse)], path_pattern!
-   ├──▶ 03-sync   (proxy-sync)    TokenBucket rate limiter, AtomicMetrics, SyncServer
-   ├──▶ 04-store  (proxy-store)   AccessLogWal (CRC32) & disk ResponseCache (TTL)
-   ├──▶ 05-mem    (proxy-mem)     MmapFile static files, RingBuffer, ByteArena
-   ▼
-Upstream Backends (round-robin + health checks)
-```
+![Request flow across workspace crates](assets/architecture.svg)
 
 ## Milestones
 
@@ -76,4 +64,4 @@ cargo clippy --workspace --all-targets -- -D warnings  # lint; warnings fail the
 cargo +nightly miri test -p proxy-mem -- --ignored     # optional Miri check for unsafe code
 ```
 
-See [notes.md](notes.md) for personal Rust mental-model and macro notes.
+See [RUST.md](RUST.md) for a concise Rust concepts guide with diagrams and examples.

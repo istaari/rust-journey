@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" width="840" height="240" role="img" aria-label="Rust macro compilation pipeline">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="838" height="238" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <text x="24" y="34" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700" fill="#0f172a">How Macros Work at Compile Time</text>
+  <text x="24" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#475569">Macros transform syntax into normal Rust code before type checking and borrow checking run.</text>
+
+  <!-- Step 1 -->
+  <rect x="24" y="82" width="176" height="118" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="40" y="108" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">1. Source Code</text>
+  <text x="40" y="134" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#0f172a">say_hello!("Alice")</text>
+  <text x="40" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#0f172a">#[derive(Debug)]</text>
+  <text x="40" y="178" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#0f172a">#[tokio::main]</text>
+
+  <line x1="200" y1="141" x2="226" y2="141" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Step 2 -->
+  <rect x="230" y="82" width="212" height="118" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="246" y="108" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#6d28d9">2. Macro Expansion</text>
+  <rect x="244" y="120" width="184" height="30" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
+  <text x="254" y="139" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#0f172a">Declarative: pattern match</text>
+  <rect x="244" y="158" width="184" height="30" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
+  <text x="254" y="177" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#0f172a">Procedural: TokenStream code</text>
+
+  <line x1="442" y1="141" x2="468" y2="141" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Step 3 -->
+  <rect x="472" y="82" width="170" height="118" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="488" y="108" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#0f766e">3. Expanded Rust</text>
+  <text x="488" y="136" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#0f172a">Plain Rust AST</text>
+  <text x="488" y="158" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#475569">(same safety rules</text>
+  <text x="488" y="176" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#475569">as hand-written code)</text>
+
+  <line x1="642" y1="141" x2="668" y2="141" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Step 4 -->
+  <rect x="672" y="82" width="144" height="118" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <text x="688" y="108" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#b45309">4. Compile</text>
+  <text x="688" y="136" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#0f172a">Type check</text>
+  <text x="688" y="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#0f172a">Borrow check</text>
+  <text x="688" y="176" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Binary output</text>
+</svg>
